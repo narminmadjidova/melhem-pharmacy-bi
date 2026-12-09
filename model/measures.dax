@@ -1,0 +1,225 @@
+// Melhem pharmacy chain: measures
+//
+// Paste the whole file into DAX query view in Power BI Desktop and run it.
+// The EVALUATE at the bottom returns one row per year; compare it with
+// docs/expected_values.md. Recent versions of Desktop show
+// "Update model: Add new measure" above each MEASURE line, which saves it
+// to the model. Otherwise create each one with New measure.
+//
+// "-- format:" lines give the format string to set on the measure.
+
+DEFINE
+    // ---------------------------------------------------------------- sales
+    -- format: #,0
+    MEASURE fact_sales_day[Net Sales] = SUM ( fact_sales_day[net_amount] )
+    -- format: #,0
+    MEASURE fact_sales_day[Gross Sales] = SUM ( fact_sales_day[gross_amount] )
+    -- format: #,0
+    MEASURE fact_sales_day[Discounts] = SUM ( fact_sales_day[discount_amount] )
+    -- format: 0.0%
+    MEASURE fact_sales_day[Discount %] = DIVIDE ( [Discounts], [Gross Sales] )
+    -- format: #,0
+    MEASURE fact_sales_day[Units Sold] = SUM ( fact_sales_day[units] )
+    -- format: #,0
+    MEASURE fact_sales_day[Cost of Sales] = SUM ( fact_sales_day[cost_amount] )
+    -- format: #,0
+    MEASURE fact_sales_day[Gross Margin] = [Net Sales] - [Cost of Sales]
+    -- format: 0.0%
+    MEASURE fact_sales_day[Gross Margin %] = DIVIDE ( [Gross Margin], [Net Sales] )
+
+    // --------------------------------------------------------------- growth
+    -- format: #,0
+    MEASURE fact_sales_day[Net Sales LY] =
+        CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( dim_date[date] ) )
+    -- format: +0.0%;-0.0%;0.0%
+    MEASURE fact_sales_day[Net Sales YoY %] =
+        DIVIDE ( [Net Sales] - [Net Sales LY], [Net Sales LY] )
+
+    // Like-for-like: only the eight pharmacies that traded for the whole of
+    // 2024. Binagadi and Mingachevir opened during 2024.
+    -- format: +0.0%;-0.0%;0.0%
+    MEASURE fact_sales_day[LFL Growth %] =
+        VAR this_year = CALCULATE ( [Net Sales], dim_pharmacy[like_for_like_2025] = "Yes" )
+        VAR last_year = CALCULATE ( [Net Sales LY], dim_pharmacy[like_for_like_2025] = "Yes" )
+        RETURN
+            DIVIDE ( this_year - last_year, last_year )
+
+    // The units sold, priced at the 2024 list prices. Comparing it with
+    // Gross Sales separates the January 2025 price rise from real growth.
+    -- format: #,0
+    MEASURE fact_sales_day[Gross Sales at 2024 Prices] =
+        SUMX ( fact_sales_day, fact_sales_day[units] * RELATED ( dim_product[list_price_2024] ) )
+    -- format: +0.0%;-0.0%;0.0%
+    MEASURE fact_sales_day[Price Effect %] =
+        VAR at_old_prices = [Gross Sales at 2024 Prices]
+        RETURN
+            IF ( NOT ISBLANK ( at_old_prices ), DIVIDE ( [Gross Sales], at_old_prices ) - 1 )
+    -- format: +0.0%;-0.0%;0.0%
+    MEASURE fact_sales_day[LFL Volume Growth %] =
+        VAR this_year =
+            CALCULATE ( [Gross Sales at 2024 Prices], dim_pharmacy[like_for_like_2025] = "Yes" )
+        VAR last_year =
+            CALCULATE (
+                [Gross Sales at 2024 Prices],
+                dim_pharmacy[like_for_like_2025] = "Yes",
+                SAMEPERIODLASTYEAR ( dim_date[date] )
+            )
+        RETURN
+            DIVIDE ( this_year - last_year, last_year )
+
+    // ----------------------------------------------------------- assortment
+    -- format: 0.0%
+    MEASURE fact_sales_day[Generic Share of Units] =
+        DIVIDE ( CALCULATE ( [Units Sold], dim_product[is_generic] = "Yes" ), [Units Sold] )
+    -- format: 0.0%
+    MEASURE fact_sales_day[Rx Share of Sales] =
+        DIVIDE ( CALCULATE ( [Net Sales], dim_product[rx_only] = "Yes" ), [Net Sales] )
+
+    // A month's sales against the average month, for the same rows. Meant for
+    // a matrix with month_label on columns; above 1 means a busier month than usual.
+    -- format: 0.00
+    MEASURE fact_sales_day[Seasonality Index] =
+        VAR average_month =
+            CALCULATE (
+                AVERAGEX ( VALUES ( dim_date[month_no] ), [Net Sales] ),
+                REMOVEFILTERS ( dim_date[month_no], dim_date[month_label], dim_date[month_start] )
+            )
+        RETURN
+            DIVIDE ( [Net Sales], average_month )
+
+    // ---------------------------------------------------------------- stores
+    -- format: #,0
+    MEASURE fact_sales_day[Net Sales per m2] =
+        DIVIDE ( [Net Sales], SUM ( dim_pharmacy[floor_area_m2] ) )
+    -- format: 0
+    MEASURE fact_sales_day[Store Rank] =
+        IF (
+            HASONEVALUE ( dim_pharmacy[pharmacy_name] ),
+            RANKX ( ALLSELECTED ( dim_pharmacy[pharmacy_name] ), [Net Sales] )
+        )
+
+    // --------------------------------------------------------------- traffic
+    -- format: #,0
+    MEASURE fact_receipts_hour[Receipt Count] = SUM ( fact_receipts_hour[receipts] )
+    -- format: 0.0%
+    MEASURE fact_receipts_hour[Loyalty Card %] =
+        DIVIDE ( SUM ( fact_receipts_hour[loyalty_receipts] ), [Receipt Count] )
+
+    // Receipts are counted per hour and pharmacy, not per product, and sales
+    // are per day. Under a product or hour filter the ratio would mean
+    // nothing, so it is left blank there.
+    -- format: #,0.00
+    MEASURE fact_receipts_hour[Average Basket] =
+        IF (
+            NOT ISCROSSFILTERED ( dim_product ) && NOT ISFILTERED ( fact_receipts_hour[hour] ),
+            DIVIDE ( [Net Sales], [Receipt Count] )
+        )
+    -- format: 0.00
+    MEASURE fact_receipts_hour[Items per Receipt] =
+        IF (
+            NOT ISCROSSFILTERED ( dim_product ) && NOT ISFILTERED ( fact_receipts_hour[hour] ),
+            DIVIDE ( [Units Sold], [Receipt Count] )
+        )
+
+    // ---------------------------------------------------------------- target
+    -- format: #,0
+    MEASURE fact_target_month[Sales Target] = SUM ( fact_target_month[net_sales_target] )
+
+    // Targets are set per pharmacy and month. Compare only when the selection
+    // covers whole months and is not cut by product.
+    -- format: 0.0%
+    MEASURE fact_target_month[Target Attainment %] =
+        VAR selected_days = COUNTROWS ( dim_date )
+        VAR days_in_those_months =
+            CALCULATE ( COUNTROWS ( dim_date ), REMOVEFILTERS ( dim_date ), VALUES ( dim_date[month_start] ) )
+        RETURN
+            IF (
+                selected_days = days_in_those_months && NOT ISCROSSFILTERED ( dim_product ),
+                DIVIDE ( [Net Sales], [Sales Target] )
+            )
+    -- format: +0.0%;-0.0%;0.0%
+    MEASURE fact_target_month[Target Gap %] =
+        VAR attainment = [Target Attainment %]
+        RETURN
+            IF ( NOT ISBLANK ( attainment ), attainment - 1 )
+
+    // ----------------------------------------------------------------- stock
+    // Stock is a month-end snapshot, so it is not summed over time: these
+    // measures take the last snapshot in the selected period. The snapshot
+    // date is found across all products and pharmacies, so a product that
+    // was taken off the shelves shows no stock rather than its old figure.
+    -- format: #,0
+    MEASURE fact_stock_month[Stock at Cost] =
+        VAR last_snapshot =
+            CALCULATE (
+                MAX ( fact_stock_month[date_key] ),
+                REMOVEFILTERS ( dim_product ),
+                REMOVEFILTERS ( dim_pharmacy )
+            )
+        RETURN
+            CALCULATE ( SUM ( fact_stock_month[on_hand_cost] ), dim_date[date_key] = last_snapshot )
+    -- format: #,0
+    MEASURE fact_stock_month[Stock Units] =
+        VAR last_snapshot =
+            CALCULATE (
+                MAX ( fact_stock_month[date_key] ),
+                REMOVEFILTERS ( dim_product ),
+                REMOVEFILTERS ( dim_pharmacy )
+            )
+        RETURN
+            CALCULATE ( SUM ( fact_stock_month[on_hand_units] ), dim_date[date_key] = last_snapshot )
+    -- format: 0.0%
+    MEASURE fact_stock_month[Expiring within 90 Days %] =
+        VAR last_snapshot =
+            CALCULATE (
+                MAX ( fact_stock_month[date_key] ),
+                REMOVEFILTERS ( dim_product ),
+                REMOVEFILTERS ( dim_pharmacy )
+            )
+        RETURN
+            CALCULATE (
+                DIVIDE ( SUM ( fact_stock_month[expiring_90d_units] ), SUM ( fact_stock_month[on_hand_units] ) ),
+                dim_date[date_key] = last_snapshot
+            )
+    // closing stock against the average cost of sales per trading day
+    -- format: 0
+    MEASURE fact_stock_month[Days of Cover] =
+        DIVIDE (
+            [Stock at Cost],
+            DIVIDE ( [Cost of Sales], DISTINCTCOUNT ( fact_sales_day[date_key] ) )
+        )
+
+    // ------------------------------------------------------------ write-offs
+    -- format: #,0
+    MEASURE fact_writeoff[Write-off Cost] = SUM ( fact_writeoff[cost_amount] )
+    -- format: #,0
+    MEASURE fact_writeoff[Expired Stock Cost] =
+        CALCULATE ( [Write-off Cost], fact_writeoff[reason] = "EXPIRED" )
+    -- format: 0.00%
+    MEASURE fact_writeoff[Write-off % of Cost of Sales] =
+        DIVIDE ( [Write-off Cost], [Cost of Sales] )
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    dim_date[year],
+    "Net Sales", ROUND ( [Net Sales], 0 ),
+    "Gross Margin %", ROUND ( [Gross Margin %], 4 ),
+    "Discount %", ROUND ( [Discount %], 4 ),
+    "Net Sales YoY %", ROUND ( [Net Sales YoY %], 4 ),
+    "LFL Growth %", ROUND ( [LFL Growth %], 4 ),
+    "Price Effect %", ROUND ( [Price Effect %], 4 ),
+    "LFL Volume Growth %", ROUND ( [LFL Volume Growth %], 4 ),
+    "Receipt Count", [Receipt Count],
+    "Average Basket", ROUND ( [Average Basket], 2 ),
+    "Items per Receipt", ROUND ( [Items per Receipt], 2 ),
+    "Loyalty Card %", ROUND ( [Loyalty Card %], 4 ),
+    "Target Attainment %", ROUND ( [Target Attainment %], 4 ),
+    "Generic Share of Units", ROUND ( [Generic Share of Units], 4 ),
+    "Rx Share of Sales", ROUND ( [Rx Share of Sales], 4 ),
+    "Stock at Cost", ROUND ( [Stock at Cost], 0 ),
+    "Days of Cover", ROUND ( [Days of Cover], 1 ),
+    "Expiring within 90 Days %", ROUND ( [Expiring within 90 Days %], 4 ),
+    "Write-off Cost", ROUND ( [Write-off Cost], 0 ),
+    "Write-off % of Cost of Sales", ROUND ( [Write-off % of Cost of Sales], 4 )
+)
+ORDER BY dim_date[year]

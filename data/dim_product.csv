@@ -1,0 +1,153 @@
+sku,product_name,therapy_area,product_group,brand,is_generic,rx_only,list_price_2024,list_price_2025,unit_cost_2024
+40101,Doloflex syrup 100 ml,Pain & Fever,OTC,Doloflex,Yes,No,4.29,4.48,2.83
+40102,Paramin syrup 100 ml,Pain & Fever,OTC,Paramin,No,No,5.49,5.74,3.78
+40105,Febrinor effervescent N10,Pain & Fever,OTC,Febrinor,No,No,8.49,8.87,5.84
+40108,Ibucid tab N10,Pain & Fever,OTC,Ibucid,Yes,No,4.09,4.27,2.99
+40111,Febrinor syrup 100 ml,Pain & Fever,OTC,Febrinor,No,No,3.39,3.54,2.27
+40113,Ibucid tab N20,Pain & Fever,OTC,Ibucid,Yes,No,6.29,6.57,3.85
+40116,Paracid gel 50 g,Pain & Fever,OTC,Paracid,No,No,7.89,8.25,5.46
+40117,Ibucid gel 50 g,Pain & Fever,OTC,Ibucid,No,No,5.99,6.26,4.25
+40120,Febrimin effervescent N10,Pain & Fever,OTC,Febrimin,No,No,3.09,3.23,1.95
+40123,Analgcid tab N20,Pain & Fever,OTC,Analgcid,No,No,6.79,7.1,4.24
+40124,Ibuflex gel 50 g,Pain & Fever,OTC,Ibuflex,Yes,No,3.09,3.23,2.25
+40127,Ibuflex effervescent N10,Pain & Fever,OTC,Ibuflex,No,No,7.29,7.62,4.8
+40130,Febrinor gel 50 g,Pain & Fever,OTC,Febrinor,Yes,No,3.79,3.96,2.75
+40133,Febrimin gel 50 g,Pain & Fever,OTC,Febrimin,Yes,No,2.39,2.5,1.57
+40136,Paranor gel 50 g,Pain & Fever,OTC,Paranor,No,No,5.59,5.84,3.86
+40139,Paracid tab N10,Pain & Fever,OTC,Paracid,No,No,7.39,7.72,5.12
+40140,Bronxil syrup 100 ml,Cold & Flu,OTC,Bronxil,No,No,14.09,14.72,9.36
+40143,Rinoil syrup 100 ml,Cold & Flu,OTC,Rinoil,No,No,9.69,10.13,7.2
+40146,Gripil spray 15 ml,Cold & Flu,OTC,Gripil,No,No,12.69,13.26,7.84
+40149,Gripolin drops 10 ml,Cold & Flu,OTC,Gripolin,Yes,No,5.49,5.74,3.3
+40151,Tussolin lozenges N24,Cold & Flu,OTC,Tussolin,No,No,11.59,12.11,8.52
+40152,Nazoex spray 15 ml,Cold & Flu,OTC,Nazoex,No,No,11.69,12.22,7.79
+40155,Nazoex sachet N10,Cold & Flu,OTC,Nazoex,Yes,No,8.29,8.66,5.03
+40156,Rinoex syrup 100 ml,Cold & Flu,OTC,Rinoex,Yes,No,6.19,6.47,4.0
+40159,Gripex syrup 100 ml,Cold & Flu,OTC,Gripex,No,No,5.59,5.84,4.23
+40161,Tussolin spray 15 ml,Cold & Flu,OTC,Tussolin,Yes,No,7.89,8.25,5.04
+40163,Rinoex drops 10 ml,Cold & Flu,OTC,Rinoex,No,No,15.79,16.5,10.91
+40164,Tussil spray 15 ml,Cold & Flu,OTC,Tussil,Yes,No,9.79,10.23,6.9
+40167,Nazofen lozenges N24,Cold & Flu,OTC,Nazofen,No,No,6.29,6.57,4.1
+40169,Gripil syrup 100 ml,Cold & Flu,OTC,Gripil,No,No,5.89,6.16,3.83
+40170,Nazoil lozenges N24,Cold & Flu,OTC,Nazoil,Yes,No,8.09,8.45,5.03
+40173,Rinoolin spray 15 ml,Cold & Flu,OTC,Rinoolin,Yes,No,9.19,9.6,6.19
+40175,Bronxex spray 15 ml,Cold & Flu,OTC,Bronxex,No,No,6.99,7.3,5.12
+40178,Tussex spray 15 ml,Cold & Flu,OTC,Tussex,No,No,14.69,15.35,9.84
+40181,Cetridal nasal spray 10 ml,Allergy,OTC,Cetridal,Yes,No,5.19,5.42,3.25
+40182,Allerzin drops 20 ml,Allergy,OTC,Allerzin,Yes,No,7.89,8.25,5.6
+40184,Histozin tab N10,Allergy,OTC,Histozin,Yes,No,11.79,12.32,8.29
+40186,Cetritin nasal spray 10 ml,Allergy,OTC,Cetritin,Yes,No,7.79,8.14,5.52
+40187,Lorandal drops 20 ml,Allergy,OTC,Lorandal,No,No,10.29,10.75,7.5
+40190,Allerdal drops 20 ml,Allergy,OTC,Allerdal,No,No,17.29,18.07,11.42
+40193,Allerzin tab N30,Allergy,OTC,Allerzin,Yes,No,4.29,4.48,3.15
+40195,Histogen drops 20 ml,Allergy,OTC,Histogen,No,No,16.79,17.55,10.19
+40196,Histodal tab N30,Allergy,OTC,Histodal,No,No,10.79,11.28,7.18
+40199,Cetridal drops 20 ml,Allergy,OTC,Cetridal,No,No,17.79,18.59,12.83
+40201,Klartrin caps N16,Antibiotics,Rx,Klartrin,Yes,Yes,15.19,15.87,10.94
+40203,Amoxcil caps N16,Antibiotics,Rx,Amoxcil,Yes,Yes,9.99,10.44,6.93
+40206,Azimid caps N16,Antibiotics,Rx,Azimid,No,Yes,13.79,14.41,9.66
+40207,Cefatrin tab N14,Antibiotics,Rx,Cefatrin,No,Yes,17.89,18.7,11.7
+40209,Azilin tab N6,Antibiotics,Rx,Azilin,No,Yes,23.19,24.23,17.44
+40210,Amoxlin caps N16,Antibiotics,Rx,Amoxlin,Yes,Yes,7.19,7.51,4.45
+40211,Klarlin susp 100 ml,Antibiotics,Rx,Klarlin,Yes,Yes,6.29,6.57,4.26
+40212,Klarcil tab N14,Antibiotics,Rx,Klarcil,No,Yes,26.29,27.47,17.1
+40213,Azicil tab N14,Antibiotics,Rx,Azicil,Yes,Yes,13.89,14.52,8.93
+40214,Azilin susp 100 ml,Antibiotics,Rx,Azilin,No,Yes,18.79,19.64,11.33
+40215,Doksicil tab N6,Antibiotics,Rx,Doksicil,Yes,Yes,9.79,10.23,7.08
+40216,Amoxlin tab N6,Antibiotics,Rx,Amoxlin,Yes,Yes,10.49,10.96,7.73
+40217,Amoxcil tab N6,Antibiotics,Rx,Amoxcil,No,Yes,17.29,18.07,12.49
+40219,Amoxtrin caps N16,Antibiotics,Rx,Amoxtrin,No,Yes,25.79,26.95,15.83
+40220,Valsadipin tab N30,Cardiovascular,Rx,Valsadipin,No,Yes,9.39,9.81,6.01
+40222,Kardotan tab N28,Cardiovascular,Rx,Kardotan,No,Yes,8.59,8.98,5.85
+40223,Valsapril tab N28,Cardiovascular,Rx,Valsapril,Yes,Yes,16.59,17.34,11.56
+40226,Valsalol tab N28,Cardiovascular,Rx,Valsalol,Yes,Yes,5.49,5.74,3.41
+40227,Amlodipin tab N30,Cardiovascular,Rx,Amlodipin,No,Yes,24.59,25.7,17.28
+40230,Amlopril tab N28,Cardiovascular,Rx,Amlopril,No,Yes,32.39,33.85,24.56
+40231,Valsatan tab N30,Cardiovascular,Rx,Valsatan,Yes,Yes,14.49,15.14,10.09
+40232,Lizopril tab N28,Cardiovascular,Rx,Lizopril,Yes,Yes,18.99,19.84,11.92
+40233,Valsatan tab N28,Cardiovascular,Rx,Valsatan,No,Yes,24.89,26.01,15.42
+40234,Lizodipin tab N30,Cardiovascular,Rx,Lizodipin,Yes,Yes,9.49,9.92,5.99
+40236,Lizopril tab N30,Cardiovascular,Rx,Lizopril,Yes,Yes,24.29,25.38,16.72
+40237,Bisoplol tab N28,Cardiovascular,Rx,Bisoplol,Yes,Yes,13.59,14.2,8.5
+40238,Lizolol tab N28,Cardiovascular,Rx,Lizolol,Yes,Yes,6.99,7.3,4.47
+40240,Amlodipin tab N28,Cardiovascular,Rx,Amlodipin,No,Yes,10.29,10.75,7.44
+40243,Glimeform tab N60,Diabetes,Rx,Glimeform,Yes,Yes,38.79,40.54,23.46
+40244,Glimeform pen 3 ml,Diabetes,Rx,Glimeform,No,Yes,25.49,26.64,17.16
+40247,Glimenil pen 3 ml,Diabetes,Rx,Glimenil,No,Yes,39.99,41.79,25.04
+40249,Glukopirid tab N30,Diabetes,Rx,Glukopirid,Yes,Yes,25.49,26.64,18.43
+40251,Diabeton pen 3 ml,Diabetes,Rx,Diabeton,Yes,Yes,27.29,28.52,19.93
+40254,Metfoton pen 3 ml,Diabetes,Rx,Metfoton,No,Yes,29.09,30.4,17.71
+40257,Glukoton pen 3 ml,Diabetes,Rx,Glukoton,No,Yes,21.19,22.14,16.01
+40258,Diabepirid tab N60,Diabetes,Rx,Diabepirid,No,Yes,28.49,29.77,20.29
+40259,Omepzol sachet N10,Digestive,OTC,Omepzol,No,No,9.49,9.92,6.23
+40260,Enzizol caps N28,Digestive,OTC,Enzizol,Yes,No,8.99,9.39,6.71
+40263,Enziflor sachet N10,Digestive,OTC,Enziflor,No,No,11.39,11.9,7.34
+40266,Pantofit sachet N10,Digestive,OTC,Pantofit,Yes,No,9.39,9.81,6.59
+40268,Enzimal sachet N10,Digestive,OTC,Enzimal,No,No,4.09,4.27,2.88
+40269,Lactoflor sachet N10,Digestive,OTC,Lactoflor,No,No,7.89,8.25,5.14
+40272,Omepfit caps N14,Digestive,OTC,Omepfit,Yes,No,6.69,6.99,4.93
+40275,Gastrozol sachet N10,Digestive,OTC,Gastrozol,No,No,12.59,13.16,9.32
+40278,Enzimal caps N14,Digestive,OTC,Enzimal,No,No,13.59,14.2,9.79
+40280,Gastromal sachet N10,Digestive,OTC,Gastromal,Yes,No,5.49,5.74,3.85
+40283,Gastrofit caps N14,Digestive,OTC,Gastrofit,No,No,4.79,5.01,3.06
+40285,Pantomal sachet N10,Digestive,OTC,Pantomal,No,No,11.19,11.69,7.78
+40286,Vitamax tab N30,Vitamins,OTC,Vitamax,No,No,27.79,29.04,19.33
+40289,Vitamax effervescent N20,Vitamins,OTC,Vitamax,No,No,24.29,25.38,15.68
+40290,Zinkomax effervescent N20,Vitamins,OTC,Zinkomax,No,No,25.39,26.53,15.6
+40293,Ferrovit caps N60,Vitamins,OTC,Ferrovit,No,No,26.29,27.47,18.35
+40295,Ferroforte effervescent N20,Vitamins,OTC,Ferroforte,Yes,No,22.29,23.29,15.92
+40297,Vitaplus effervescent N20,Vitamins,OTC,Vitaplus,No,No,13.09,13.68,8.69
+40300,Magneplus tab N30,Vitamins,OTC,Magneplus,Yes,No,6.39,6.68,4.69
+40303,Zinkomax caps N60,Vitamins,OTC,Zinkomax,Yes,No,19.49,20.37,14.46
+40306,Vitavit tab N30,Vitamins,OTC,Vitavit,Yes,No,18.79,19.64,12.62
+40308,Zinkoforte tab N30,Vitamins,OTC,Zinkoforte,No,No,15.39,16.08,9.65
+40310,Kalcimax drops 30 ml,Vitamins,OTC,Kalcimax,No,No,27.99,29.25,19.54
+40313,Magneplus caps N30,Vitamins,OTC,Magneplus,No,No,16.59,17.34,10.56
+40316,Zinkoforte caps N60,Vitamins,OTC,Zinkoforte,Yes,No,14.09,14.72,9.4
+40319,Omegvit tab N30,Vitamins,OTC,Omegvit,Yes,No,6.59,6.89,4.2
+40322,Kalcimax caps N60,Vitamins,OTC,Kalcimax,Yes,No,14.29,14.93,9.1
+40324,Ferrovit drops 30 ml,Vitamins,OTC,Ferrovit,Yes,No,14.99,15.66,10.34
+40325,Solarvel ointment 25 g,Skin & Sun Care,OTC,Solarvel,Yes,No,17.29,18.07,11.9
+40327,Solarsol SPF50 lotion 200 ml,Skin & Sun Care,OTC,Solarsol,Yes,No,17.39,18.17,11.53
+40330,Pantavel ointment 25 g,Skin & Sun Care,OTC,Pantavel,Yes,No,20.19,21.1,12.35
+40332,Solarlux ointment 25 g,Skin & Sun Care,OTC,Solarlux,No,No,17.69,18.49,13.13
+40335,Hidraderm cream 50 ml,Skin & Sun Care,OTC,Hidraderm,No,No,17.99,18.8,11.42
+40336,Hidralux cream 50 ml,Skin & Sun Care,OTC,Hidralux,Yes,No,19.89,20.79,12.93
+40339,Pantalux ointment 25 g,Skin & Sun Care,OTC,Pantalux,No,No,27.89,29.15,16.97
+40341,Pantasol gel 30 g,Skin & Sun Care,OTC,Pantasol,Yes,No,8.29,8.66,5.57
+40343,Pantalux cream 50 ml,Skin & Sun Care,OTC,Pantalux,Yes,No,14.09,14.72,10.59
+40344,Dermaderm gel 30 g,Skin & Sun Care,OTC,Dermaderm,Yes,No,11.99,12.53,8.28
+40347,Dermaderm ointment 25 g,Skin & Sun Care,OTC,Dermaderm,No,No,12.69,13.26,8.28
+40350,Pantaderm ointment 25 g,Skin & Sun Care,OTC,Pantaderm,No,No,13.09,13.68,9.27
+40351,Hidralux SPF50 lotion 200 ml,Skin & Sun Care,OTC,Hidralux,No,No,29.09,30.4,17.83
+40353,Hidrasol cream 50 ml,Skin & Sun Care,OTC,Hidrasol,No,No,27.89,29.15,17.28
+40354,Bebivit tab N30,Mother & Baby,OTC,Bebivit,Yes,No,10.79,11.28,6.53
+40355,Bebisan cream 100 ml,Mother & Baby,OTC,Bebisan,No,No,12.99,13.57,9.73
+40356,Kidisan drops 15 ml,Mother & Baby,OTC,Kidisan,No,No,21.29,22.25,15.01
+40357,Bebimil syrup 150 ml,Mother & Baby,OTC,Bebimil,No,No,6.59,6.89,4.64
+40359,Bebimil cream 100 ml,Mother & Baby,OTC,Bebimil,No,No,16.19,16.92,12.3
+40360,Neonasan cream 100 ml,Mother & Baby,OTC,Neonasan,Yes,No,11.79,12.32,7.21
+40362,Kidimil drops 15 ml,Mother & Baby,OTC,Kidimil,No,No,19.39,20.26,12.41
+40363,Mamakid syrup 150 ml,Mother & Baby,OTC,Mamakid,Yes,No,11.19,11.69,7.59
+40364,Neonasan syrup 150 ml,Mother & Baby,OTC,Neonasan,Yes,No,9.19,9.6,6.08
+40367,Mamamil drops 15 ml,Mother & Baby,OTC,Mamamil,No,No,8.69,9.08,6.15
+40370,TermoCheck digital,Medical Devices,Device,TermoCheck,No,No,26.99,28.2,18.06
+40373,NebCheck digital,Medical Devices,Device,NebCheck,No,No,58.99,61.64,36.68
+40376,GlukoEasy digital,Medical Devices,Device,GlukoEasy,No,No,61.99,64.78,40.46
+40378,TonoCheck digital,Medical Devices,Device,TonoCheck,No,No,49.99,52.24,34.81
+40379,NebCheck home,Medical Devices,Device,NebCheck,No,No,58.99,61.64,39.36
+40381,GlukoPro compact,Medical Devices,Device,GlukoPro,No,No,22.99,24.02,16.51
+40383,TermoCheck compact,Medical Devices,Device,TermoCheck,No,No,29.99,31.34,18.22
+40386,TermoPro compact,Medical Devices,Device,TermoPro,No,No,27.99,29.25,18.65
+40388,Florasoft shampoo 200 ml,Personal Care,Non-pharma,Florasoft,No,No,7.29,7.62,4.57
+40391,Aquacare toothpaste 75 ml,Personal Care,Non-pharma,Aquacare,No,No,11.39,11.9,7.17
+40392,Floracare shampoo 200 ml,Personal Care,Non-pharma,Floracare,No,No,7.79,8.14,5.17
+40393,Purocare mouthwash 250 ml,Personal Care,Non-pharma,Purocare,No,No,6.39,6.68,4.58
+40394,Florafresh mouthwash 250 ml,Personal Care,Non-pharma,Florafresh,No,No,11.79,12.32,8.28
+40397,Florafresh shampoo 200 ml,Personal Care,Non-pharma,Florafresh,No,No,14.49,15.14,9.4
+40398,Dentacare hand gel 100 ml,Personal Care,Non-pharma,Dentacare,No,No,6.99,7.3,4.75
+40400,Florasoft hand gel 100 ml,Personal Care,Non-pharma,Florasoft,No,No,13.49,14.1,9.37
+40402,Purocare toothpaste 75 ml,Personal Care,Non-pharma,Purocare,No,No,10.69,11.17,7.34
+40405,Aquasoft mouthwash 250 ml,Personal Care,Non-pharma,Aquasoft,No,No,12.79,13.37,8.93
+40407,Dentasoft mouthwash 250 ml,Personal Care,Non-pharma,Dentasoft,No,No,13.09,13.68,8.01
+40409,Purocare hand gel 100 ml,Personal Care,Non-pharma,Purocare,No,No,5.29,5.53,3.25

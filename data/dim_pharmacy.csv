@@ -1,0 +1,11 @@
+pharmacy_code,pharmacy_name,city,district,site_type,floor_area_m2,opened_on,like_for_like_2025
+BK-BNQ,Melhem Binagadi,Baku,Binagadi,STREET,81,2024-05-15,No
+BK-CLN,Melhem Central Clinic,Baku,Sabail,HOSPITAL,58,2017-06-01,Yes
+BK-CTY,Melhem City Mall,Baku,Khatai,MALL,132,2020-11-20,Yes
+BK-NRM,Melhem Narimanov Metro,Baku,Narimanov,METRO,48,2019-02-01,Yes
+BK-NSM,Melhem Nasimi,Baku,Nasimi,STREET,96,2016-04-01,Yes
+BK-YSM,Melhem Yasamal,Baku,Yasamal,STREET,74,2018-09-15,Yes
+GN-HSP,Melhem Ganja Hospital,Ganja,Kapaz,HOSPITAL,52,2022-01-10,Yes
+GN-NZM,Melhem Ganja Nizami,Ganja,Nizami,STREET,92,2019-10-01,Yes
+MN-PRK,Melhem Mingachevir,Mingachevir,Centre,STREET,70,2024-09-02,No
+SM-MRK,Melhem Sumgait Centre,Sumgait,Centre,STREET,88,2021-03-01,Yes
